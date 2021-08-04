@@ -86,10 +86,11 @@
 
 Пару ключей для подключения по SSH необходимо создать самостоятельно, см. раздел[ Подключиться к виртуальной машине Linux по SSH](https://cloud.yandex.ru/docs/compute/operations/vm-connect/ssh).
 
-**Внимание 
+<div style="background: rgba(235,50,38,.08);">
+**Внимание **
 
 **IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.
-
+</div>
 
 9. Нажмите кнопку **Создать ВМ**.
 
@@ -115,8 +116,7 @@ ssh </имя_пользователя />@</ публичный_IP-адрес_в�
 </code></pre>
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
-<pre><code> 
-   The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
+<pre><code>The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
     ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
 
@@ -129,17 +129,13 @@ ssh </имя_пользователя />@</ публичный_IP-адрес_в�
 Прежде чем перейти к переносу файлов в Yandex.Cloud, необходимо установить дополнительные компоненты через SSH:
 
 1. Установите редактор `Nano` для внесения правок в файлы конфигурации:
-<pre><code>
-$ sudo apt-get update
-
+<pre><code>$ sudo apt-get update
 $ sudo apt install nano
 </code></pre>
 Дождитесь завершения операции. 
 
 2. Установите и настройте **phpMyAdmin **(утилита для работы с базами данных через веб-браузер), т.к. по умолчанию он не установлен в LAMP-образе:
-<pre><code>
-$ sudo apt-get install phpmyadmin php-mbstring php-gettext
-</code></pre>
+<pre><code>$ sudo apt-get install phpmyadmin php-mbstring php-gettext</code></pre>
 В процессе установки появятся несколько вопросов, на которые необходимо будет дать ответы.
 
 Первый вопрос — выбор сервера, на который вы устанавливаете phpMyAdmin. Будьте очень внимательны на данном шаге, необходимо подсветить Apache2 и нажать пробел, чтобы выбрать его. Напротив Apache2 появится звездочка *****. Нажмите **`Enter`**.
@@ -151,17 +147,12 @@ $ sudo apt-get install phpmyadmin php-mbstring php-gettext
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/apache2.png "Настройка доступа к БД")
 
 3. Скачайте и сохраните сгенерированный системой пароль:
-<pre><code>
-$ sudo cat /root/default_passwords.txt
-</code></pre>
+<pre><code>$ sudo cat /root/default_passwords.txt</code></pre>
 Эти данные вам понадобятся для входа в **phpMyAdmin**.
 
 4. Установите расширения PHP:
-<pre><code>
-$ sudo phpenmod mcrypt
-
-$ sudo phpenmod mbstring
-</code></pre>
+<pre><code>$ sudo phpenmod mcrypt
+$ sudo phpenmod mbstring</code></pre>
 5. Перезапустите Apache, чтобы все сделанные изменения вступили в силу:
 <pre><code>
 $ sudo systemctl restart apache2
@@ -175,19 +166,15 @@ $ sudo systemctl restart apache2
 ### **Сделайте phpMyAdmin более безопасным**
 
 1. Включите возможность использования файла `.htaccess` в вашей конфигурации. Для этого необходимо отредактировать файл `phpmyadmin.conf`:
-<pre><code>
-$ sudo nano /etc/apache2/conf-available/phpmyadmin.conf
-</code></pre>
+<pre><code>$ sudo nano /etc/apache2/conf-available/phpmyadmin.conf</code></pre>
 2. Добавьте директиву: `AllowOverride All` в указанном месте:
-<pre><code>
-<Directory /usr/share/phpmyadmin>
+<pre><code>\<\ Directory /usr/share/phpmyadmin \>
 
     Options FollowSymLinks
 
     DirectoryIndex index.php
 
-    AllowOverride All
-</code></pre>
+    AllowOverride All</code></pre>
 3. Сохраните файл.
 4. Перезапустите Apache для применения изменений:
 <pre><code>
