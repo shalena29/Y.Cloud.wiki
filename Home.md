@@ -42,7 +42,7 @@
 
 1. На странице каталога в[ консоли управления](https://console.cloud.yandex.ru/) нажмите кнопку **Создать ресурс** и выберите **Виртуальная машина**.
 
-<center>![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Нажмите кнопку Создать ресурс и выберите Виртуальная машина")</center>
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Нажмите кнопку Создать ресурс и выберите Виртуальная машина")
 
 2. В поле **Имя** введите имя ВМ:
     * Длина — от 3 до 63 символов.
@@ -72,19 +72,12 @@
 Справа вы можете видеть предварительный расчет стоимости  ВМ в зависимости от выбранных параметров.
 
 
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image3.png "image_tooltip")
-
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/cost.png "Предварительный расчет стоимости  ВМ")
 
 6. В блоке **Сетевые настройки** оставьте значения по умолчанию в полях **Сеть **и** Подсеть**. Яндекс автоматически выделит вам IP-адрес, который при необходимости сможете зарезервировать за собой на постоянной основе за дополнительную оплату.
 7. В поле **Публичный адрес** оставьте значение **Автоматически**, чтобы назначить ВМ случайный внешний IP-адрес из пула Yandex.Cloud, или выберите статический адрес из списка, если вы зарезервировали его заранее.
 
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
- \
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/netsource.png "Публичный адрес")
 
 8. Укажите данные для доступа к ВМ: \
 
@@ -112,11 +105,7 @@
 1. Выберите созданную ВМ и перейдите в блок **Сеть**.
 2. Найдите **Публичный IPv4** — это общедоступный IP-адрес вашего сайта.
 
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
-
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/publicipv4.png "Публичный IPv4")
 
 Если вы создали машину только с внутренним адресом, для доступа через интернет нужно создать новую машину с публичным адресом.
 
@@ -157,20 +146,11 @@ $ sudo apt-get install phpmyadmin php-mbstring php-gettext
 
 Первый вопрос — выбор сервера, на который вы устанавливаете phpMyAdmin. Будьте очень внимательны на данном шаге, необходимо подсветить Apache2 и нажать пробел, чтобы выбрать его. Напротив Apache2 появится звездочка *****. Нажмите **Enter**.
 
-
-<p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image6.png "image_tooltip")
-
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/apache1.png "Выбор сервера.")
 
 Второй вопрос про настройку доступа к БД. Необходимо выбрать **Yes** и задать пароль администратора.
 
-<p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
-
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/apache2.png "Настройка доступа к БД")
 
 3. Скачайте и сохраните сгенерированный системой пароль:
 
@@ -192,10 +172,7 @@ $ sudo systemctl restart apache2
 
 По умолчанию используйте пользователя root с паролем, который ранее записали и сохранили в текстовый файл default_passwords.txt.
 
-<p id="gdcalert8" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert9">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image8.png "image_tooltip")
-
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/phpmyadmin-root.png "Используйте пользователя root с паролемиз текстового файла default_passwords")
 
 ### **Сделайте phpMyAdmin более безопасным**
 
@@ -252,9 +229,7 @@ $ sudo systemctl restart apache2
 
 Теперь при входе в утилиту **phpMyAdmin **вы дополнительно защищены от злоумышленников.
 
-<p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image9.png "image_tooltip")
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/phpmyadmin-root-protected.png "Теперь вы дополнительно защищены от злоумышленников")
 
 ## **Подготовьте сайт WordPress к переносу в Yandex.Cloud**
 
@@ -321,9 +296,7 @@ $ sudo chmod 600 wp-config.php
 * DB_USER — имя пользователя-администратора (username_user).
 * DB_PASSWORD — пароль пользователя-администратора (MySecretPassword).
 
-<p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image10.png "image_tooltip")
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/wp-config.png "Найдите строки со значениями DB_NAME, DB_USER и DB_PASSWORD")
 
 3. Откройте **phpMyAdmin **и войдите с данными, которые создали ранее в настройках для phpMyAdmin:
 
@@ -339,17 +312,13 @@ $ sudo chmod 600 wp-config.php
 
 В нашем примере это будет выглядеть так:
 
-<p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image11.png "image_tooltip")
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/add_user.png "Добавление учетной записи пользователя")
 
 5. Перейдите в пункт: **Базы данных**. Из файла **wp-config.php **скопируйте значение после DB_Name и вставьте в поле **Имя базы данных** в **phpMyAdmin.** 
 6. Выберите **кодировку **utf8_general_ci.
 7. Нажмите **Создать**.
 
-<p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image12.png "image_tooltip")
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/create-db.png "Создание базы данных")
 
 База данных создана.
 
@@ -357,9 +326,7 @@ $ sudo chmod 600 wp-config.php
 
 Готово, БД импортирована.
 
-<p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-![alt_text](images/image13.png "image_tooltip")
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/db-import-udb.png "Импорт базы данных успешно завершен")
 
 ## **Настройте DNS**
 
