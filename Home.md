@@ -59,7 +59,7 @@ Conversion notes:
 <li><a href="#configure-dns">Настройте DNS</a>.</li>
 </ol>
 
-1. [Подготовьте Yandex.Cloud к работе.](/адрес-страницы/#Подготовьте-yandexcloud-к-работе)    
+1. [Подготовьте Yandex.Cloud к работе.](#Подготовьте-yandexcloud-к-работе)    
 1. Подготовьте сайт WordPress к переносу в Yandex.Cloud.    
 1. Перенесите файлы сайта в Yandex.Cloud.
 1. Настройте DNS.    
