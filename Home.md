@@ -42,15 +42,7 @@
 
 1. На странице каталога в[ консоли управления](https://console.cloud.yandex.ru/) нажмите кнопку **Создать ресурс** и выберите **Виртуальная машина**.
 
- \
-
-![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Поясняющий текст при наведении указателя")
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image1.png "image_tooltip")
-![alt_text](5.png "image_tooltip")
-![alt_text](createvm.png "image_tooltip") 
+![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Нажмите кнопку Создать ресурс и выберите Виртуальная машина")
 
 2. В поле **Имя** введите имя ВМ:
     * Длина — от 3 до 63 символов.
@@ -62,7 +54,7 @@
 4. В блоке **Образы из Cloud Marketplace** нажмите кнопку **Выбрать**. Выберите публичный образ **LAMP**, который включает в себя операционную систему семейства Linux, веб-сервер Apache, СУБД MySQL и интерпретатор PHP (Linux, Apache, MySQL, PHP — сокращённо LAMP).
 
 
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+![alt text](Y.Cloud/blob/main/ru/_assets/cloud-marketplace-lamp.png "Выберите публичный образ LAMP")
 
 
 ![alt_text](images/image2.png "image_tooltip")
