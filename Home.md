@@ -111,22 +111,19 @@
 3. Скопируйте **Публичный IPv4.**
 4. Подключитесь к ВМ из консоли ранее выбранной утилиты:
 
-<pre>```sh
+<pre><code>  
 ssh <имя_пользователя>@<публичный_IP-адрес_виртуальной машины> 
-```</pre>
 
-<pre><code>  foo
 </code></pre>
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
-<pre>```sh
+<pre><code> 
    The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
     ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
 
     Are you sure you want to continue connecting (yes/no)?
-```
-</pre>
+</code></pre>
 Наберите `yes` и нажмите `Enter`.
 
 ### Установите дополнительные компоненты 
@@ -134,17 +131,17 @@ ssh <имя_пользователя>@<публичный_IP-адрес_вирт
 Прежде чем перейти к переносу файлов в Yandex.Cloud, необходимо установить дополнительные компоненты через SSH:
 
 1. Установите редактор `Nano` для внесения правок в файлы конфигурации:
-<pre>
+<pre><code>
 $ sudo apt-get update
 
 $ sudo apt install nano
-</pre>
+</code></pre>
 Дождитесь завершения операции. 
 
 2. Установите и настройте **phpMyAdmin **(утилита для работы с базами данных через веб-браузер), т.к. по умолчанию он не установлен в LAMP-образе:
-<pre>
+<pre><code>
 $ sudo apt-get install phpmyadmin php-mbstring php-gettext
-</pre>
+</code></pre>
 В процессе установки появятся несколько вопросов, на которые необходимо будет дать ответы.
 
 Первый вопрос — выбор сервера, на который вы устанавливаете phpMyAdmin. Будьте очень внимательны на данном шаге, необходимо подсветить Apache2 и нажать пробел, чтобы выбрать его. Напротив Apache2 появится звездочка *****. Нажмите **`Enter`**.
@@ -156,21 +153,21 @@ $ sudo apt-get install phpmyadmin php-mbstring php-gettext
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/apache2.png "Настройка доступа к БД")
 
 3. Скачайте и сохраните сгенерированный системой пароль:
-<pre>
+<pre><code>
 $ sudo cat /root/default_passwords.txt
-</pre>
+</code></pre>
 Эти данные вам понадобятся для входа в **phpMyAdmin**.
 
 4. Установите расширения PHP:
-<pre>
+<pre><code>
 $ sudo phpenmod mcrypt
 
 $ sudo phpenmod mbstring
-</pre>
+</code></pre>
 5. Перезапустите Apache, чтобы все сделанные изменения вступили в силу:
-<pre>
+<pre><code>
 $ sudo systemctl restart apache2
-</pre>
+</code></pre>
 Перейдите по адресу: [http://0.0.0.0/phpmyadmin](http://0.0.0.0/phpmyadmin) (впишите свой публичный IP вместо 0.0.0.0). 
 
 По умолчанию используйте пользователя `root` с паролем, который ранее записали и сохранили в текстовый файл `default_passwords.txt`.
@@ -180,11 +177,11 @@ $ sudo systemctl restart apache2
 ### **Сделайте phpMyAdmin более безопасным**
 
 1. Включите возможность использования файла `.htaccess` в вашей конфигурации. Для этого необходимо отредактировать файл `phpmyadmin.conf`:
-<pre>
+<pre><code>
 $ sudo nano /etc/apache2/conf-available/phpmyadmin.conf
-</pre>
+</code></pre>
 2. Добавьте директиву: `AllowOverride All` в указанном месте:
-<pre>
+<pre><code>
 <Directory /usr/share/phpmyadmin>
 
     Options FollowSymLinks
@@ -192,18 +189,18 @@ $ sudo nano /etc/apache2/conf-available/phpmyadmin.conf
     DirectoryIndex index.php
 
     AllowOverride All
-</pre>
+</code></pre>
 3. Сохраните файл.
 4. Перезапустите Apache для применения изменений:
-<pre>
+<pre><code>
 $ sudo systemctl restart apache2
-</pre>
+</code></pre>
 5. Создайте файл `.htaccess`:
-<pre>
+<pre><code>
 $ sudo nano /usr/share/phpmyadmin/.htaccess
-</pre>
+</code></pre>
 6. Добавьте в `.htaccess` следующий код:
-<pre>
+<pre><code>
 AuthType Basic
 
 AuthName "Restricted Files"
@@ -211,18 +208,18 @@ AuthName "Restricted Files"
 AuthUserFile /etc/phpmyadmin/.htpasswd
 
 Require valid-user
-</pre>
+</code></pre>
 7. Сохраните файл.
 8. Создайте файл `.htpasswd`:
-<pre>
+<pre><code>
 $ sudo htpasswd -c /etc/phpmyadmin/.htpasswd username
-</pre>
+</code></pre>
 Вместо `username` придумайте пользователя и введите сложный пароль два раза, запишите всё в текстовый файл и сохраните.
 
 9. Перезапустите Apache для применения изменений:
-<pre>
+<pre><code>
 $ sudo systemctl restart apache2
-</pre>
+</code></pre>
 Краткая справка:
 
 * `.htpasswd` — файл, содержащий пароли для доступа к ресурсу у веб-сервера Apache.
@@ -249,9 +246,9 @@ $ sudo systemctl restart apache2
 ### Загрузите файлы сайта в Yandex.Cloud
 
 1. Перед загрузкой файлов на ВМ нужно предоставить папке `html` права доступа на чтение, запись и исполнение. Для этого в SSH-консоли наберите команду:
-<pre>
+<pre><code>
 $ sudo chmod 777 /var/www/html
-</pre>
+</code></pre>
 2. Перенесите все папки и файлы своего сайта в Yandex.Cloud.
 
 Для загрузки файлов на Yandex.Cloud можно использовать следующие протоколы:
@@ -259,23 +256,23 @@ $ sudo chmod 777 /var/www/html
 * FTP/SFTP ([FileZilla](https://filezilla.ru/),[ FAR](https://www.farmanager.com/download.php?l=ru),[ Total Commander](https://www.ghisler.com/)).
 * SSH ([Putty](https://www.putty.org/)).
 3. Разархивируйте папку с файлами через SSH: 
-<pre>
+<pre><code>
 $ cd /var/www/html
 
 $ tar -xvf FILENAME.tar.gz
-</pre>
+</code></pre>
 Вместо `FILENAME` укажите название файла с архивом сайта.
 
 Все ваши файлы будут разархивированы в корневую директорию `html`.
 
 4. Удалите файл архива:
-<pre>
+<pre><code>
     $ rm FILENAME.tar.gz
-</pre>
+</code></pre>
 Вместо `FILENAME` укажите название файла с архивом сайта.
 
 5. Верните права для папки `html` и вложенных папок — 755 и отдельно для всех файлов внутри `html` — 644, а для `wp-config.php` отдельно уровень доступа — 600:
-<pre>
+<pre><code>
 $ cd var/www/
 
 $ sudo find ./ -type d -exec chmod 0755 {} \;
@@ -283,7 +280,7 @@ $ sudo find ./ -type d -exec chmod 0755 {} \;
 $ sudo find ./ -type f -exec chmod 0644 {} \;
 
 $ sudo chmod 600 wp-config.php
-</pre>
+</code></pre>
 Справка:
 
 Параметр f — ищет все файлы внутри директорий.
