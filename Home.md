@@ -42,7 +42,7 @@
 
 1. На странице каталога в[ консоли управления](https://console.cloud.yandex.ru/) нажмите кнопку **Создать ресурс** и выберите **Виртуальная машина**.
 
-![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Нажмите кнопку Создать ресурс и выберите Виртуальная машина")
+<center>![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/createvm.png "Нажмите кнопку Создать ресурс и выберите Виртуальная машина")</center>
 
 2. В поле **Имя** введите имя ВМ:
     * Длина — от 3 до 63 символов.
