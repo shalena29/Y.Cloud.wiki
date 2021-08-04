@@ -20,8 +20,6 @@
 
 Перед началом работы, необходимо зарегистрироваться в Yandex.Cloud и создать платежный аккаунт:
 
-
-
 1. Перейдите в[ консоль управления](https://console.cloud.yandex.ru/), затем войдите в Yandex.Cloud или зарегистрируйтесь, если вы еще не зарегистрированы.
 2. [На странице биллинга](https://console.cloud.yandex.ru/billing) убедитесь, что у вас подключен[ платежный аккаунт](https://cloud.yandex.ru/docs/billing/concepts/billing-account), и он находится в статусе <code>ACTIVE</code> или <code>TRIAL_ACTIVE</code>. Если платежного аккаунта нет,[ создайте его](https://cloud.yandex.ru/docs/billing/quickstart/).
 
@@ -34,8 +32,6 @@
 
 В стоимость поддержки ВМ будет входить:
 
-
-
 * плата за постоянно запущенную ВМ (см.[ тарифы Yandex Compute Cloud](https://cloud.yandex.ru/docs/compute/pricing));
 * плата за использование динамического или статического внешнего IP-адреса (см.[ тарифы Yandex Virtual Private Cloud](https://cloud.yandex.ru/docs/vpc/pricing)).
 
@@ -43,8 +39,6 @@
 ### Создайте виртуальную машину для WordPress
 
 Чтобы создать виртуальную машину (ВМ):
-
-
 
 1. На странице каталога в[ консоли управления](https://console.cloud.yandex.ru/) нажмите кнопку **Создать ресурс** и выберите **Виртуальная машина**.
 
@@ -57,8 +51,6 @@
 ![alt_text](images/image1.png "image_tooltip")
 
 
-
-
 2. В поле **Имя** введите имя ВМ:
     * Длина — от 3 до 63 символов.
     * Может содержать строчные буквы латинского алфавита, цифры и дефисы.
@@ -69,13 +61,10 @@
 4. В блоке **Образы из Cloud Marketplace** нажмите кнопку **Выбрать**. Выберите публичный образ **LAMP**, который включает в себя операционную систему семейства Linux, веб-сервер Apache, СУБД MySQL и интерпретатор PHP (Linux, Apache, MySQL, PHP — сокращённо LAMP).
 
 
-
 <p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
 
 ![alt_text](images/image2.png "image_tooltip")
-
-
 
 
 5. В блоке **Вычислительные ресурсы**: \
@@ -85,7 +74,6 @@
 
     Для небольшого сайта хватит минимальной конфигурации: \
 
-
     * **Платформа** — Intel Cascade Lake.
     * **Гарантированная доля vCPU** — 5%.
     * **vCPU** — 2.
@@ -94,26 +82,19 @@
 Справа вы можете видеть предварительный расчет стоимости  ВМ в зависимости от выбранных параметров.
 
 
-
 <p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
 
 ![alt_text](images/image3.png "image_tooltip")
 
 
-
-
 6. В блоке **Сетевые настройки** оставьте значения по умолчанию в полях **Сеть **и** Подсеть**. Яндекс автоматически выделит вам IP-адрес, который при необходимости сможете зарезервировать за собой на постоянной основе за дополнительную оплату.
 7. В поле **Публичный адрес** оставьте значение **Автоматически**, чтобы назначить ВМ случайный внешний IP-адрес из пула Yandex.Cloud, или выберите статический адрес из списка, если вы зарезервировали его заранее.
-
-    
 
 <p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
 
 ![alt_text](images/image4.png "image_tooltip")
  \
-
 
 8. Укажите данные для доступа к ВМ: \
 
@@ -128,24 +109,18 @@
 **IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.
 
 
-
 9. Нажмите кнопку **Создать ВМ**.
 
 Создание ВМ может занять несколько минут. Когда ВМ перейдет в статус RUNNING, можете переходить к следующему шагу.
 
 При создании ВМ автоматически назначается публичный IP-адрес и имя хоста. Эти данные можно использовать для доступа по SSH.
 
-
 ### Подключение к виртуальной машине в Yandex.Cloud
 
 Вы можете подключиться к виртуальной машине (ВМ) по протоколу SSH. Для этого можно использовать встроенные в Linux/macOS/Windows 10 утилиты или специальные программы для Windows 7/8, например [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/).
 
-
-
 1. Выберите созданную ВМ и перейдите в блок **Сеть**.
 2. Найдите **Публичный IPv4** — это общедоступный IP-адрес вашего сайта.
-
-
 
 <p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
@@ -155,16 +130,12 @@
 
 Если вы создали машину только с внутренним адресом, для доступа через интернет нужно создать новую машину с публичным адресом.
 
-
-
 3. Скопируйте **Публичный IPv4.**
 4. Подключитесь к ВМ из консоли ранее выбранной утилиты:
 
     ssh &lt;имя_пользователя>@&lt;публичный_IP-адрес_виртуальной машины>
 
-
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
-
 
     The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
@@ -175,7 +146,6 @@
     Are you sure you want to continue connecting (yes/no)?
 
 Наберите **yes **и нажмите **Enter**.
-
 
 ### Установите дополнительные компоненты 
 
@@ -198,7 +168,6 @@ $ sudo apt-get install phpmyadmin php-mbstring php-gettext
 Первый вопрос — выбор сервера, на который вы устанавливаете phpMyAdmin. Будьте очень внимательны на данном шаге, необходимо подсветить Apache2 и нажать пробел, чтобы выбрать его. Напротив Apache2 появится звездочка *****. Нажмите **Enter**.
 
 
-
 <p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
 
@@ -206,8 +175,6 @@ $ sudo apt-get install phpmyadmin php-mbstring php-gettext
 
 
 Второй вопрос про настройку доступа к БД. Необходимо выбрать **Yes** и задать пароль администратора.
-
-
 
 <p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
@@ -235,24 +202,16 @@ $ sudo systemctl restart apache2
 
 По умолчанию используйте пользователя root с паролем, который ранее записали и сохранили в текстовый файл default_passwords.txt.
 
-
-
 <p id="gdcalert8" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert9">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
 
 ![alt_text](images/image8.png "image_tooltip")
 
 
-
 ### **Сделайте phpMyAdmin более безопасным**
-
-
 
 1. Включите возможность использования файла .htaccess в вашей конфигурации. Для этого необходимо отредактировать файл phpmyadmin.conf:
 
 $ sudo nano /etc/apache2/conf-available/phpmyadmin.conf
-
-
 
 2. Добавьте директиву: AllowOverride All в указанном месте:
 
@@ -264,20 +223,14 @@ $ sudo nano /etc/apache2/conf-available/phpmyadmin.conf
 
     AllowOverride All
 
-
-
 3. Сохраните файл.
 4. Перезапустите Apache для применения изменений:
 
 $ sudo systemctl restart apache2
 
-
-
 5. Создайте файл .htaccess:
 
 $ sudo nano /usr/share/phpmyadmin/.htaccess
-
-
 
 6. Добавьте в .htaccess следующий код:
 
@@ -289,8 +242,6 @@ AuthUserFile /etc/phpmyadmin/.htpasswd
 
 Require valid-user
 
-
-
 7. Сохраните файл.
 8. Создайте файл .htpasswd:
 
@@ -298,15 +249,11 @@ $ sudo htpasswd -c /etc/phpmyadmin/.htpasswd username
 
 Вместо username придумайте пользователя и введите сложный пароль два раза, запишите всё в текстовый файл и сохраните.
 
-
-
 9. Перезапустите Apache для применения изменений:
 
 $ sudo systemctl restart apache2
 
 Краткая справка:
-
-
 
 * .htpasswd — файл, содержащий пароли для доступа к ресурсу у веб-сервера Apache.
 * .htaccess — файл, который дает возможность конфигурировать работу сервера в отдельных директориях (папках), не предоставляя доступа к главному конфигурационному файлу.
@@ -315,47 +262,31 @@ $ sudo systemctl restart apache2
 
 Теперь при входе в утилиту **phpMyAdmin **вы дополнительно защищены от злоумышленников.
 
-
-
 <p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
 
 ![alt_text](images/image9.png "image_tooltip")
 
-
-
 ## **Подготовьте сайт WordPress к переносу в Yandex.Cloud**
-
 
 ### Сделайте резервную копию сайта WordPress 
 
 Сделайте резервную копию файлов сайта, а также базы данных (БД) на вашем хостинге. Выполнить это можно несколькими способами:
 
-
-
 * С помощью различных плагинов для WordPress (BackWPup или Updraft Plus и др.).
 * С помощью встроенных средств в панели управления хостингом.
 * Скопировать все файлы через FTP/SFTP ([FileZilla](https://filezilla.ru/),[ FAR](https://www.farmanager.com/download.php?l=ru),[ Total Commander](https://www.ghisler.com/) и др.), а БД экспортировать через панель phpMyAdmin.
 
-
 ## **Перенесите файлы сайта в Yandex.Cloud**
 
-
 ### Загрузите файлы сайта в Yandex.Cloud
-
-
 
 1. Перед загрузкой файлов на ВМ нужно предоставить папке html права доступа на чтение, запись и исполнение. Для этого в SSH-консоли наберите команду:
 
 $ sudo chmod 777 /var/www/html
 
-
-
 2. Перенесите все папки и файлы своего сайта в Yandex.Cloud.
 
 Для загрузки файлов на Yandex.Cloud можно использовать следующие протоколы:
-
-
 
 * FTP/SFTP ([FileZilla](https://filezilla.ru/),[ FAR](https://www.farmanager.com/download.php?l=ru),[ Total Commander](https://www.ghisler.com/)).
 * SSH ([Putty](https://www.putty.org/)).
@@ -369,16 +300,11 @@ $ tar -xvf FILENAME.tar.gz
 
 Все ваши файлы будут разархивированы в корневую директорию html.
 
-
-
 4. Удалите файл архива:
 
     $ rm FILENAME.tar.gz
 
-
 Вместо FILENAME укажите название файла с архивом сайта.
-
-
 
 5. Верните права для папки html и вложенных папок — 755 и отдельно для всех файлов внутри html — 644, а для wp-config.php отдельно уровень доступа — 600:
 
@@ -399,23 +325,15 @@ $ sudo chmod 600 wp-config.php
 
 ### Загрузите базу данных через phpMyAdmin в Yandex.Cloud
 
-
-
 1. Найдите файл wp-config.php. Он лежит в корне вашего сайта (/var/www/html/wp-config.php).
 2. Откройте wp-config.php и найдите строки со значениями DB_NAME, DB_USER и DB_PASSWORD, которые будете использовать для создания базы данных (БД) в Yandex.Cloud:
 * DB_NAME — название БД (username_database).
 * DB_USER — имя пользователя-администратора (username_user).
 * DB_PASSWORD — пароль пользователя-администратора (MySecretPassword).
 
-
-
 <p id="gdcalert10" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image10.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert11">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
-
 ![alt_text](images/image10.png "image_tooltip")
-
-
-
 
 3. Откройте **phpMyAdmin **и войдите с данными, которые создали ранее в настройках для phpMyAdmin:
 
@@ -431,57 +349,36 @@ $ sudo chmod 600 wp-config.php
 
 В нашем примере это будет выглядеть так:
 
-
-
 <p id="gdcalert11" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image11.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert12">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
-
 ![alt_text](images/image11.png "image_tooltip")
-
-
-
 
 5. Перейдите в пункт: **Базы данных**. Из файла **wp-config.php **скопируйте значение после DB_Name и вставьте в поле **Имя базы данных** в **phpMyAdmin.** 
 6. Выберите **кодировку **utf8_general_ci.
 7. Нажмите **Создать**.
 
-    
-
 <p id="gdcalert12" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image12.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert13">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
 
 ![alt_text](images/image12.png "image_tooltip")
 
-
-
 База данных создана.
-
-
 
 8. Выберите в левой колонке созданную БД, нажмите **Импорт **в верхнем меню**, **выберите файл с резервной копией БД у себя на компьютере, после чего нажмите «Вперёд».
 
 Готово, БД импортирована.
 
-
-
 <p id="gdcalert13" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image13.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert14">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
-
 ![alt_text](images/image13.png "image_tooltip")
-
-
 
 ## **Настройте DNS**
 
 Чтобы привязать сайт к домену, настройте DNS у вашего регистратора следующим образом:
 
-
-
 * A-запись: поддомен @, в качестве адреса используйте публичный IP-адрес виртуальной машины.
 * CNAME-запись: поддомен www, в качестве канонического имени используйте домен с точкой на конце, например: example.com.
 
 Процесс обновления может занять до 3-х суток.
-
 
 ## **Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud**
 
@@ -491,21 +388,17 @@ SSL-сертификат позволяет шифровать трафик ме
 
 Подробнее о создании и настройках SSL-сертификата c помощью Let’s Encrypt см. [Как начать работать c Certificate Manager](https://cloud.yandex.ru/docs/certificate-manager/quickstart/). 
 
-
 ## **Проверьте работу сайта**
 
 Чтобы проверить работу сайта, откройте его адрес в браузере: http://&lt;публичный IP-адрес виртуальной машины>.
 
 Проверить работу доменного имени аналогичным образом можно будет после изменения DNS-записи. Процесс обновления может занять до 3-х суток.
 
-
 ## **Как удалить созданные ресурсы**
 
 Чтобы перестать пользоваться услугами, достаточно удалить[ виртуальную машину](https://cloud.yandex.ru/docs/compute/operations/vm-control/vm-delete).
 
 Если вы зарезервировали статический публичный IP-адрес специально для этой ВМ:
-
-
 
 1. Откройте сервис **Virtual Private Cloud** в вашем каталоге.
 2. Перейдите на вкладку **IP-адреса**.
