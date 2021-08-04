@@ -54,10 +54,7 @@
 4. В блоке **Образы из Cloud Marketplace** нажмите кнопку **Выбрать**. Выберите публичный образ **LAMP**, который включает в себя операционную систему семейства Linux, веб-сервер Apache, СУБД MySQL и интерпретатор PHP (Linux, Apache, MySQL, PHP — сокращённо LAMP).
 
 
-![alt text](main/ru/_assets/cloud-marketplace-lamp.png "Выберите публичный образ LAMP")
-
-
-![alt_text](images/image2.png "image_tooltip")
+![alt text](ru/_assets/cloud-marketplace-lamp.png "Выберите публичный образ LAMP")
 
 
 5. В блоке **Вычислительные ресурсы**: \
