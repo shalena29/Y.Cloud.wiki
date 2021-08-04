@@ -64,7 +64,7 @@ Conversion notes:
 
 
 1. Перейдите в[ консоль управления](https://console.cloud.yandex.ru/), затем войдите в Yandex.Cloud или зарегистрируйтесь, если вы еще не зарегистрированы.
-2. [На странице биллинга](https://console.cloud.yandex.ru/billing) убедитесь, что у вас подключен[ платежный аккаунт](https://cloud.yandex.ru/docs/billing/concepts/billing-account), и он находится в статусе ACTIVE или TRIAL_ACTIVE. Если платежного аккаунта нет,[ создайте его](https://cloud.yandex.ru/docs/billing/quickstart/).
+2. [На странице биллинга](https://console.cloud.yandex.ru/billing) убедитесь, что у вас подключен[ платежный аккаунт](https://cloud.yandex.ru/docs/billing/concepts/billing-account), и он находится в статусе <code>ACTIVE</code> или <code>TRIAL_ACTIVE</code>. Если платежного аккаунта нет,[ создайте его](https://cloud.yandex.ru/docs/billing/quickstart/).
 
 Если у вас есть активный платежный аккаунт, вы можете создать или выбрать каталог, в котором будет работать ваша виртуальная машина (ВМ), на[ странице облака](https://console.cloud.yandex.ru/cloud).
 
