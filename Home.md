@@ -58,6 +58,13 @@ Conversion notes:
 <li><a href="#configure-dns">Настройте DNS</a>.</li>
 </ol>
 
+1. Подготовьте Yandex.Cloud к работе.    
+1. Подготовьте сайт WordPress к переносу в Yandex.Cloud.    
+1. Перенесите файлы сайта в Yandex.Cloud.
+1. Настройте DNS.    
+1. Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud.    
+1. Проверьте работу сайта.
+
 Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](https://cloud.yandex.ru/docs/solutions/web/wordpress-mysql#clear-out).
 
 
