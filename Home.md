@@ -52,7 +52,11 @@ Conversion notes:
 
 
 [TOC]
-
+<ol>
+<li><a href="#create-vm">Создайте ВМ для WordPress</a>.</li>
+<li><a href="#wordpress-setup">Настройте WordPress</a>.</li>
+<li><a href="#configure-dns">Настройте DNS</a>.</li>
+</ol>
 
 Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](https://cloud.yandex.ru/docs/solutions/web/wordpress-mysql#clear-out).
 
