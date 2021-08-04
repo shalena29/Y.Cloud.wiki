@@ -112,18 +112,15 @@
 3. Скопируйте **Публичный IPv4.**
 4. Подключитесь к ВМ из консоли ранее выбранной утилиты:
 
-   ` ssh &lt;имя_пользователя>@&lt;публичный_IP-адрес_виртуальной машины> `
-`ыыы`
+   ``` ssh &lt;имя_пользователя>@&lt;публичный_IP-адрес_виртуальной машины> ``` 
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
 
-    The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
-
+    ``` The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
     ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
 
-
-    Are you sure you want to continue connecting (yes/no)?
+    Are you sure you want to continue connecting (yes/no)?``` 
 
 Наберите **yes **и нажмите **Enter**.
 
