@@ -26,7 +26,8 @@ Conversion notes:
 <p style="color: red; font-weight: bold">>>>>>  gd2md-html alert:  ERRORs: 0; WARNINGs: 0; ALERTS: 13.</p>
 <ul style="color: red; font-weight: bold"><li>See top comment block for details on ERRORs and WARNINGs. <li>In the converted Markdown or HTML, search for inline alerts that start with >>>>>  gd2md-html alert:  for specific instances that need correction.</ul>
 
-<p style="color: red; font-weight: bold">Links to alert messages:</p><a href="#gdcalert1">alert1</a>
+<p style="color: red; font-weight: bold">Links to alert messages:</p>
+<a href="#gdcalert1">alert1</a>
 <a href="#gdcalert2">alert2</a>
 <a href="#gdcalert3">alert3</a>
 <a href="#gdcalert4">alert4</a>
@@ -58,12 +59,13 @@ Conversion notes:
 <li><a href="#configure-dns">Настройте DNS</a>.</li>
 </ol>
 
-1. Подготовьте Yandex.Cloud к работе.    
+1. https://github.com/shalena29/Y.Cloud/wiki#Подготовьте-yandexcloud-к-работе Подготовьте Yandex.Cloud к работе.    
 1. Подготовьте сайт WordPress к переносу в Yandex.Cloud.    
 1. Перенесите файлы сайта в Yandex.Cloud.
 1. Настройте DNS.    
 1. Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud.    
 1. Проверьте работу сайта.
+1. 1. Проверьте работу сайта.
 
 Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](https://cloud.yandex.ru/docs/solutions/web/wordpress-mysql#clear-out).
 
