@@ -49,7 +49,8 @@
 
 
 ![alt_text](images/image1.png "image_tooltip")
-![alt_text](Y.Cloud/5.png "image_tooltip")
+![alt_text](5.png "image_tooltip")
+![alt_text](createvm.png "image_tooltip") 
 
 2. В поле **Имя** введите имя ВМ:
     * Длина — от 3 до 63 символов.
