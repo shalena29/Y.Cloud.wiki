@@ -270,7 +270,7 @@ $ tar -xvf FILENAME.tar.gz
 Вместо FILENAME укажите название файла с архивом сайта.
 
 5. Верните права для папки html и вложенных папок — 755 и отдельно для всех файлов внутри html — 644, а для wp-config.php отдельно уровень доступа — 600:
-
+<pre>
 $ cd var/www/
 
 $ sudo find ./ -type d -exec chmod 0755 {} \;
@@ -278,7 +278,7 @@ $ sudo find ./ -type d -exec chmod 0755 {} \;
 $ sudo find ./ -type f -exec chmod 0644 {} \;
 
 $ sudo chmod 600 wp-config.php
-
+</pre>
 Справка:
 
 Параметр f — ищет все файлы внутри директорий.
@@ -289,10 +289,10 @@ $ sudo chmod 600 wp-config.php
 ### Загрузите базу данных через phpMyAdmin в Yandex.Cloud
 
 1. Найдите файл wp-config.php. Он лежит в корне вашего сайта (/var/www/html/wp-config.php).
-2. Откройте wp-config.php и найдите строки со значениями DB_NAME, DB_USER и DB_PASSWORD, которые будете использовать для создания базы данных (БД) в Yandex.Cloud:
-* DB_NAME — название БД (username_database).
-* DB_USER — имя пользователя-администратора (username_user).
-* DB_PASSWORD — пароль пользователя-администратора (MySecretPassword).
+2. Откройте wp-config.php и найдите строки со значениями `DB_NAME`, `DB_USER` и `DB_PASSWORD`, которые будете использовать для создания базы данных (БД) в Yandex.Cloud:
+* `DB_NAME `— название БД (username_database).
+* `DB_USER `— имя пользователя-администратора (username_user).
+* `DB_PASSWORD `— пароль пользователя-администратора (MySecretPassword).
 
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/wp-config.png "Найдите строки со значениями DB_NAME, DB_USER и DB_PASSWORD")
 
@@ -301,9 +301,9 @@ $ sudo chmod 600 wp-config.php
     [http://0.0.0.0/phpmyadmin](http://0.0.0.0/phpmyadmin) (вместо 0.0.0.0 вставьте свой публичный IP-адрес сайта). 
 
 4. Перейдите в **Учетные записи пользователей** и добавьте учетную запись пользователя с параметрами:
-* **Имя пользователя**: Вставьте скопированное значение DB_USER из wp-config.php.
+* **Имя пользователя**: Вставьте скопированное значение `DB_USER `из wp-config.php.
 * **Имя хоста**: Оставьте %.
-* **Пароль** (2 раза): Вставьте скопированное значение DB_PASSWORD из wp-config.php.
+* **Пароль** (2 раза): Вставьте скопированное значение `DB_PASSWORD `из wp-config.php.
 * **Глобальные привилегии**: Выберите отметку **Отметить все **и нажмите **Вперед**, чтобы сохранить пользователя.
 
 Все остальные параметры при создании пользователя оставьте по умолчанию.
@@ -357,4 +357,4 @@ SSL-сертификат позволяет шифровать трафик ме
 
 1. Откройте сервис **Virtual Private Cloud** в вашем каталоге.
 2. Перейдите на вкладку **IP-адреса**.
-3. Найдите нужный адрес, нажмите значок **… **и выберите пункт **Удалить**.
+3. Найдите нужный адрес, нажмите значок ![alt text](https://github.com/yandex-cloud/docs/blob/master/ru/_assets/options.svg ) и выберите пункт **Удалить**.
