@@ -27,14 +27,12 @@
 
 [Подробнее об облаках и каталогах](https://cloud.yandex.ru/docs/resource-manager/concepts/resources-hierarchy).
 
-
 ### **Необходимые платные ресурсы**
 
 В стоимость поддержки ВМ будет входить:
 
 * плата за постоянно запущенную ВМ (см.[ тарифы Yandex Compute Cloud](https://cloud.yandex.ru/docs/compute/pricing));
 * плата за использование динамического или статического внешнего IP-адреса (см.[ тарифы Yandex Virtual Private Cloud](https://cloud.yandex.ru/docs/vpc/pricing)).
-
 
 ### Создайте виртуальную машину для WordPress
 
@@ -111,9 +109,9 @@
 
 3. Скопируйте **Публичный IPv4.**
 4. Подключитесь к ВМ из консоли ранее выбранной утилиты:
-<pre><code>```ruby
+```html
 ssh <имя_пользователя>@<публичный_IP-адрес_виртуальной машины> ```
-</code></pre>
+```
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
 <pre><code>The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
