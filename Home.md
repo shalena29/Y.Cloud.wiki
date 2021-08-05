@@ -110,7 +110,7 @@
 3. Скопируйте **Публичный IPv4.**
 4. Подключитесь к ВМ из консоли ранее выбранной утилиты:
 ```html
-ssh <имя_пользователя>@<публичный_IP-адрес_виртуальной машины> ```
+ssh <имя_пользователя>@<публичный_IP-адрес_виртуальной машины> 
 ```
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
@@ -164,13 +164,15 @@ $ sudo phpenmod mbstring</code></pre>
 1. Включите возможность использования файла `.htaccess` в вашей конфигурации. Для этого необходимо отредактировать файл `phpmyadmin.conf`:
 <pre><code>$ sudo nano /etc/apache2/conf-available/phpmyadmin.conf</code></pre>
 2. Добавьте директиву: `AllowOverride All` в указанном месте:
-<pre><code><Directory /usr/share/phpmyadmin>
+```html
+<Directory /usr/share/phpmyadmin>
 
     Options FollowSymLinks
 
     DirectoryIndex index.php
 
-    AllowOverride All</code></pre>
+    AllowOverride All
+```
 3. Сохраните файл.
 4. Перезапустите Apache для применения изменений:
 <pre><code>$ sudo systemctl restart apache2</code></pre>
