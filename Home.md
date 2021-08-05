@@ -5,6 +5,7 @@
 С помощью этой инструкции вы научитесь переносить сайт WordPress в Yandex.Cloud.
 
 Чтобы перенести сайт Wordpress в Yandex.Cloud:
+# Din Panel
 
 1. [Подготовьте Yandex.Cloud к работе.](#Подготовьте-yandexcloud-к-работе)    
 1. [Подготовьте сайт WordPress к переносу в Yandex.Cloud.](#Подготовьте-сайт-wordPress-к-переносу-в-yandexcloud)   
@@ -27,7 +28,7 @@
 
 [Подробнее об облаках и каталогах](https://cloud.yandex.ru/docs/resource-manager/concepts/resources-hierarchy).
 
-### **Необходимые платные ресурсы**
+### **Необходимые платные ресурсы** [link](#din-panel)
 
 В стоимость поддержки ВМ будет входить:
 
