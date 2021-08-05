@@ -158,6 +158,7 @@ $ sudo phpenmod mbstring</code></pre>
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/phpmyadmin-root.png "Используйте пользователя root с паролемиз текстового файла default_passwords")
 
 ### **Сделайте phpMyAdmin более безопасным**
+Для защиты от несанкционированных действий необходимо ограничить доступ и создать дополнительный пароль для входа в phpMyAdmin:
 
 1. Включите возможность использования файла `.htaccess` в вашей конфигурации. Для этого необходимо отредактировать файл `phpmyadmin.conf`:
 <pre><code>$ sudo nano /etc/apache2/conf-available/phpmyadmin.conf</code></pre>
