@@ -84,11 +84,9 @@
 
 Пару ключей для подключения по SSH необходимо создать самостоятельно, см. раздел[ Подключиться к виртуальной машине Linux по SSH](https://cloud.yandex.ru/docs/compute/operations/vm-connect/ssh).
 
-<div style="background: rgba(235,50,38,.08);">
-<p>**Внимание **</p>
+**Внимание **
 
-<p>**IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.</p>
-</div>
+**IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.
 
 9. Нажмите кнопку **Создать ВМ**.
 
@@ -114,7 +112,8 @@ ssh <имя_пользователя>@<публичный_IP-адрес_вирт
 ```
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
-```The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
+```
+The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
 ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
 
@@ -178,25 +177,31 @@ AllowOverride All
 4. Перезапустите Apache для применения изменений:
 <pre><code>$ sudo systemctl restart apache2</code></pre>
 5. Создайте файл `.htaccess`:
-<pre><code>
+```
 $ sudo nano /usr/share/phpmyadmin/.htaccess
-</code></pre>
+```
 6. Добавьте в `.htaccess` следующий код:
-<pre><code>AuthType Basic
+```
+AuthType Basic
 
 AuthName "Restricted Files"
 
 AuthUserFile /etc/phpmyadmin/.htpasswd
 
-Require valid-user</code></pre>
+Require valid-user
+```
 7. Сохраните файл.
 8. Создайте файл `.htpasswd`:
-<pre><code>$ sudo htpasswd -c /etc/phpmyadmin/.htpasswd username</code></pre>
+```
+$ sudo htpasswd -c /etc/phpmyadmin/.htpasswd username
+```
 Вместо `username` придумайте пользователя и введите сложный пароль два раза, запишите всё в текстовый файл и сохраните.
 
 9. Перезапустите Apache для применения изменений:
-<pre><code>$ sudo systemctl restart apache2</code></pre>
-Краткая справка:
+```
+$ sudo systemctl restart apache2
+```
+**Краткая справка:**
 
 * `.htpasswd` — файл, содержащий пароли для доступа к ресурсу у веб-сервера Apache.
 * `.htaccess` — файл, который дает возможность конфигурировать работу сервера в отдельных директориях (папках), не предоставляя доступа к главному конфигурационному файлу.
@@ -222,7 +227,9 @@ Require valid-user</code></pre>
 ### Загрузите файлы сайта в Yandex.Cloud
 
 1. Перед загрузкой файлов на ВМ нужно предоставить папке `html` права доступа на чтение, запись и исполнение. Для этого в SSH-консоли наберите команду:
-<pre><code>$ sudo chmod 777 /var/www/html</code></pre>
+```
+$ sudo chmod 777 /var/www/html
+```
 2. Перенесите все папки и файлы своего сайта в Yandex.Cloud.
 
 Для загрузки файлов на Yandex.Cloud можно использовать следующие протоколы:
@@ -230,39 +237,45 @@ Require valid-user</code></pre>
 * FTP/SFTP ([FileZilla](https://filezilla.ru/),[ FAR](https://www.farmanager.com/download.php?l=ru),[ Total Commander](https://www.ghisler.com/)).
 * SSH ([Putty](https://www.putty.org/)).
 3. Разархивируйте папку с файлами через SSH: 
-<pre><code>$ cd /var/www/html
+```
+$ cd /var/www/html
 
-$ tar -xvf FILENAME.tar.gz</code></pre>
+$ tar -xvf FILENAME.tar.gz
+```
 Вместо `FILENAME` укажите название файла с архивом сайта.
 
 Все ваши файлы будут разархивированы в корневую директорию `html`.
 
 4. Удалите файл архива:
-<pre><code>$ rm FILENAME.tar.gz</code></pre>
+```
+$ rm FILENAME.tar.gz
+```
 Вместо `FILENAME` укажите название файла с архивом сайта.
 
 5. Верните права для папки `html` и вложенных папок — 755 и отдельно для всех файлов внутри `html` — 644, а для `wp-config.php` отдельно уровень доступа — 600:
-<pre><code>$ cd var/www/
+```
+$ cd var/www/
 
 $ sudo find ./ -type d -exec chmod 0755 {} \;
 
 $ sudo find ./ -type f -exec chmod 0644 {} \;
 
-$ sudo chmod 600 wp-config.php</code></pre>
-Справка:
+$ sudo chmod 600 wp-config.php
+```
+**Справка:**
 
-Параметр f — ищет все файлы внутри директорий.
+Параметр `f` — ищет все файлы внутри директорий.
 
-Параметр d — ищет все директории внутри html.
+Параметр `d` — ищет все директории внутри html.
 
 
 ### Загрузите базу данных через phpMyAdmin в Yandex.Cloud
 
 1. Найдите файл `wp-config.php`. Он лежит в корне вашего сайта (`/var/www/html/wp-config.php`).
 2. Откройте `wp-config.php` и найдите строки со значениями `DB_NAME`, `DB_USER` и `DB_PASSWORD`, которые будете использовать для создания базы данных (БД) в Yandex.Cloud:
-* `DB_NAME `— название БД (`username_database`).
-* `DB_USER `— имя пользователя-администратора (`username_user`).
-* `DB_PASSWORD `— пароль пользователя-администратора (`MySecretPassword`).
+* `DB_NAME`— название БД (`username_database`).
+* `DB_USER`— имя пользователя-администратора (`username_user`).
+* `DB_PASSWORD`— пароль пользователя-администратора (`MySecretPassword`).
 
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/wp-config.png "Найдите строки со значениями `DB_NAME`, `DB_USER` и `DB_PASSWORD`")
 
