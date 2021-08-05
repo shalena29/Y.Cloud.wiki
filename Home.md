@@ -114,12 +114,12 @@ ssh <имя_пользователя>@<публичный_IP-адрес_вирт
 ```
 
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
-<pre><code>The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
+```The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
 
-    ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
+ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
 
-    Are you sure you want to continue connecting (yes/no)?
-</code></pre>
+Are you sure you want to continue connecting (yes/no)?
+```
 Наберите `yes` и нажмите `Enter`.
 
 ### Установите дополнительные компоненты 
@@ -127,9 +127,10 @@ ssh <имя_пользователя>@<публичный_IP-адрес_вирт
 Прежде чем перейти к переносу файлов в Yandex.Cloud, необходимо установить дополнительные компоненты через SSH:
 
 1. Установите редактор `Nano` для внесения правок в файлы конфигурации:
-<pre><code>$ sudo apt-get update
+```
+$ sudo apt-get update
 $ sudo apt install nano
-</code></pre>
+```
 Дождитесь завершения операции. 
 
 2. Установите и настройте **phpMyAdmin **(утилита для работы с базами данных через веб-браузер), т.к. по умолчанию он не установлен в LAMP-образе:
@@ -164,14 +165,14 @@ $ sudo phpenmod mbstring</code></pre>
 1. Включите возможность использования файла `.htaccess` в вашей конфигурации. Для этого необходимо отредактировать файл `phpmyadmin.conf`:
 <pre><code>$ sudo nano /etc/apache2/conf-available/phpmyadmin.conf</code></pre>
 2. Добавьте директиву: `AllowOverride All` в указанном месте:
-```html
+```
 <Directory /usr/share/phpmyadmin>
 
-    Options FollowSymLinks
+Options FollowSymLinks
 
-    DirectoryIndex index.php
+DirectoryIndex index.php
 
-    AllowOverride All
+AllowOverride All
 ```
 3. Сохраните файл.
 4. Перезапустите Apache для применения изменений:
