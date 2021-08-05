@@ -8,11 +8,11 @@
 
 [link](#din-panel)
 1. [Подготовьте Yandex.Cloud к работе](#подготовьте-yandex-cloud-к-работе).    
-1. [Подготовьте сайт WordPress к переносу в Yandex.Cloud.](#Подготовьте-сайт-wordPress-к-переносу-в-yandexcloud)   
-1. [Перенесите файлы сайта в Yandex.Cloud.](#Перенесите-файлы-сайта-в-yandexcloud) 
-1. [Настройте DNS.](#Настройте-DNS.)    
-1. [Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud.](#Создайте-ssl-сертификат-для-сайта-c-помощью-lets-encrypt-в-yandexcloud)    
-1. [Проверьте работу сайта.](#Проверьте-работу-сайта) 
+1. [Подготовьте сайт WordPress к переносу в Yandex.Cloud](#подготовьте-сайт-wordPress-к-переносу-в-yandexcloud).   
+1. [Перенесите файлы сайта в Yandex.Cloud](#перенесите-файлы-сайта-в-yandexcloud). 
+1. [Настройте DNS](#настройте-DNS).    
+1. [Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud](#Создайте-ssl-сертификат-для-сайта-c-помощью-lets-encrypt-в-yandexcloud).    
+1. [Проверьте работу сайта](#Проверьте-работу-сайта). 
 
 Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](https://cloud.yandex.ru/docs/solutions/web/wordpress-mysql#clear-out).
 
