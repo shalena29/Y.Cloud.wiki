@@ -6,7 +6,6 @@
 
 Чтобы перенести сайт Wordpress в Yandex.Cloud:
 
-[link](#din-panel)
 1. [Подготовьте Yandex.Cloud к работе](#подготовьте-yandex-cloud-к-работе).    
 1. [Подготовьте сайт WordPress к переносу в Yandex.Cloud](#подготовьте-сайт-wordPress-к-переносу-в-yandexcloud).   
 1. [Перенесите файлы сайта в Yandex.Cloud](#din-panel)  (#перенесите-файлы-сайта-в-yandexcloud). 
@@ -14,7 +13,7 @@
 1. [Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud](#Создайте-ssl-сертификат-для-сайта-c-помощью-lets-encrypt-в-yandexcloud).    
 1. [Проверьте работу сайта](#Проверьте-работу-сайта). 
 
-Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](https://cloud.yandex.ru/docs/solutions/web/wordpress-mysql#clear-out).
+Если сайт вам больше не нужен,[ удалите все используемые им ресурсы](#Как-удалить-созданные-ресурсы).
 
 
 ## <a id="подготовьте-yandex-cloud-к-работе"></a>**Подготовьте Yandex.Cloud к работе**
@@ -32,8 +31,8 @@
 
 В стоимость поддержки ВМ будет входить:
 
-* плата за постоянно запущенную ВМ (см.[ тарифы Yandex Compute Cloud](https://cloud.yandex.ru/docs/compute/pricing));
-* плата за использование динамического или статического внешнего IP-адреса (см.[ тарифы Yandex Virtual Private Cloud](https://cloud.yandex.ru/docs/vpc/pricing)).
+* Плата за постоянно запущенную ВМ (см.[ тарифы Yandex Compute Cloud](https://cloud.yandex.ru/docs/compute/pricing)).
+* Плата за использование динамического или статического внешнего IP-адреса (см.[ тарифы Yandex Virtual Private Cloud](https://cloud.yandex.ru/docs/vpc/pricing)).
 
 ### Создайте виртуальную машину для WordPress
 
@@ -204,7 +203,7 @@ $ sudo systemctl restart apache2
 
 Теперь при входе в **phpMyAdmin** вы дополнительно защищены от злоумышленников.
 
-## **Подготовьте сайт WordPress к переносу в Yandex.Cloud**
+## <a id="подготовьте-сайт-wordPress-к-переносу-в-yandexcloud"></a>**Подготовьте сайт WordPress к переносу в Yandex.Cloud**
 
 ### Сделайте резервную копию сайта WordPress 
 
@@ -214,7 +213,7 @@ $ sudo systemctl restart apache2
 * С помощью встроенных средств в панели управления хостингом.
 * Скопировать все файлы через FTP/SFTP ([FileZilla](https://filezilla.ru/),[ FAR](https://www.farmanager.com/download.php?l=ru),[ Total Commander](https://www.ghisler.com/) и др.), а БД экспортировать через панель phpMyAdmin.
 
-## **Перенесите файлы сайта в Yandex.Cloud**
+## <a id="перенесите-файлы-сайта-в-yandexcloud"></a>**Перенесите файлы сайта в Yandex.Cloud**
 
 ### Загрузите файлы сайта в Yandex.Cloud
 
@@ -297,7 +296,7 @@ $ sudo chmod 600 wp-config.php
 
 ![alt text](https://github.com/shalena29/Y.Cloud/blob/main/ru/_assets/db-import-udb.png "Импорт базы данных успешно завершен")
 
-## **Настройте DNS**
+## <a id="настройте-DNS"></a>**Настройте DNS**
 
 Чтобы привязать сайт к домену, настройте DNS у вашего регистратора следующим образом:
 
@@ -306,7 +305,7 @@ $ sudo chmod 600 wp-config.php
 
 Процесс обновления может занять до 3-х суток.
 
-## **Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud**
+## <a id="Создайте-ssl-сертификат-для-сайта-c-помощью-lets-encrypt-в-yandexcloud"></a>**Создайте SSL-сертификат для сайта c помощью Let’s Encrypt в Yandex.Cloud**
 
 SSL-сертификат позволяет шифровать трафик между пользователем и сайтом и помогает избежать кражи персональных данных при их вводе на сайте. Также сертификат увеличивает уровень доверия пользователя к сайту.
 
@@ -314,13 +313,13 @@ SSL-сертификат позволяет шифровать трафик ме
 
 Подробнее о создании и настройках SSL-сертификата c помощью Let’s Encrypt см. [Как начать работать c Certificate Manager](https://cloud.yandex.ru/docs/certificate-manager/quickstart/). 
 
-## **Проверьте работу сайта**
+## <a id="Проверьте-работу-сайта"></a>**Проверьте работу сайта**
 
 Чтобы проверить работу сайта, откройте его адрес в браузере: `http://<публичный IP-адрес виртуальной машины>`.
 
 Проверить работу доменного имени аналогичным образом можно будет после изменения DNS-записи. Процесс обновления может занять до 3-х суток.
 
-## **Как удалить созданные ресурсы**
+## <a id="Как-удалить-созданные-ресурсы"></a>**Как удалить созданные ресурсы**
 
 Чтобы перестать пользоваться услугами, достаточно удалить[ виртуальную машину](https://cloud.yandex.ru/docs/compute/operations/vm-control/vm-delete).
 
