@@ -84,9 +84,9 @@
 
 Пару ключей для подключения по SSH необходимо создать самостоятельно, см. раздел[ Подключиться к виртуальной машине Linux по SSH](https://cloud.yandex.ru/docs/compute/operations/vm-connect/ssh).
 
-**Внимание **
+**Внимание**
 
-**IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.
+IP-адрес и имя хоста для подключения к ВМ назначаются автоматически при ее создании. Если вы выбрали вариант **Без адреса** в поле **Публичный адрес**, то не сможете обращаться к ВМ через браузер.
 
 9. Нажмите кнопку **Создать ВМ**.
 
@@ -114,9 +114,7 @@ ssh <имя_пользователя>@<публичный_IP-адрес_вирт
 При подключении к ВМ первый раз вы увидите предупреждение о неизвестном хосте. Пример такого сообщения:
 ```
 The authenticity of host '84.203.131.180 (84.203.131.180)' can't be established.
-
 ECDSA key fingerprint is SHA256:ALLLGwj+KptZ8zWG4sZADX9giOUN9LWW5cz0ocA/zqg.
-
 Are you sure you want to continue connecting (yes/no)?
 ```
 Наберите `yes` и нажмите `Enter`.
@@ -166,11 +164,8 @@ $ sudo phpenmod mbstring</code></pre>
 2. Добавьте директиву: `AllowOverride All` в указанном месте:
 ```
 <Directory /usr/share/phpmyadmin>
-
 Options FollowSymLinks
-
 DirectoryIndex index.php
-
 AllowOverride All
 ```
 3. Сохраните файл.
@@ -183,11 +178,8 @@ $ sudo nano /usr/share/phpmyadmin/.htaccess
 6. Добавьте в `.htaccess` следующий код:
 ```
 AuthType Basic
-
 AuthName "Restricted Files"
-
 AuthUserFile /etc/phpmyadmin/.htpasswd
-
 Require valid-user
 ```
 7. Сохраните файл.
@@ -239,7 +231,6 @@ $ sudo chmod 777 /var/www/html
 3. Разархивируйте папку с файлами через SSH: 
 ```
 $ cd /var/www/html
-
 $ tar -xvf FILENAME.tar.gz
 ```
 Вместо `FILENAME` укажите название файла с архивом сайта.
@@ -255,11 +246,8 @@ $ rm FILENAME.tar.gz
 5. Верните права для папки `html` и вложенных папок — 755 и отдельно для всех файлов внутри `html` — 644, а для `wp-config.php` отдельно уровень доступа — 600:
 ```
 $ cd var/www/
-
 $ sudo find ./ -type d -exec chmod 0755 {} \;
-
 $ sudo find ./ -type f -exec chmod 0644 {} \;
-
 $ sudo chmod 600 wp-config.php
 ```
 **Справка:**
